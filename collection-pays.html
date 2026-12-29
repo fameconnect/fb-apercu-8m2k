@@ -658,11 +658,15 @@ background-repeat:no-repeat;background-position:right 14px center;cursor:pointer
 }
 
 /* aperçu dynamique */
-.apercu{margin-top:26px;max-width:300px}
-.apercu svg{width:100%;height:auto;display:block}
 
 /* aperçu sur la photo du textile */
 .ap-photo{position:relative;overflow:hidden}
+.tinfo{display:flex;gap:16px;align-items:center;margin-top:24px;padding-top:20px;border-top:1px solid var(--ligne)}
+.tinfo-photo{flex:0 0 92px;width:92px;height:112px;border-radius:8px;overflow:hidden;background:var(--lin)}
+.tinfo-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.tinfo-nom{font-family:"Cormorant Garamond",serif;font-size:21px;margin-bottom:4px}
+.tinfo-desc{color:#6B6560;font-size:13.5px;line-height:1.5;margin:0 0 8px}
+.tinfo-lien{font-size:11px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:2px}
 .ap-texte{position:absolute;transform:translate(-50%,-50%);color:#ffffff;font-size:22px;line-height:1;white-space:nowrap;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.25);transition:color .2s,top .2s,left .2s;opacity:0}
 
 /* contraste des libellés (wcag aa) */
@@ -1118,7 +1122,7 @@ header{background:var(--ivoire)}
   </div>
   <div class="wrap nav-bas">
     <nav class="menu" id="menu">
-      <span class="menu-item"><a href="vestiaire.html">Vestiaire <i class="caret"></i></a><span class="submenu"><a href="vestiaire.html">Tout voir</a><a href="tshirts.html">T-shirts</a><a href="polos.html">Polo</a><a href="matching.html">Ensemble</a><a href="sweatshirts.html">Sweats</a><a href="casquettes.html">Casquettes</a><a href="accessoires.html">Accessoires</a><a href="maison.html">Maison</a><a href="sport-pilates.html">Sport & Pilates</a></span></span><span class="menu-item"><a href="collections.html">Collections <i class="caret"></i></a><span class="submenu"><a href="collections.html">Tout voir</a><a href="collection-matching.html">Matching duo</a><a href="collection-animaux.html">Animaux</a><a href="collection-astrologie.html">Astrologie</a><a href="collection-pays.html">Pays & Origines</a><a href="collection-mots.html">Mots & Messages</a><a href="collection-symboles.html">Symboles & Fleurs</a><a href="collection-music.html">Music & Culture</a></span></span><a href="sur-mesure.html">Personnalisation</a><a href="professionnels.html">Professionnels</a><a href="animations.html">Animations & événements</a><a href="contact.html">Contact</a>
+      <span class="menu-item"><a href="vestiaire.html">Vestiaire <i class="caret"></i></a><span class="submenu"><a href="vestiaire.html">Tout voir</a><a href="tshirts.html">T-shirts</a><a href="polos.html">Polo</a><a href="matching.html">Ensemble</a><a href="sweatshirts.html">Sweats</a><a href="casquettes.html">Casquettes</a><a href="accessoires.html">Accessoires</a><a href="maison.html">Maison</a><a href="sport-pilates.html">Chaussettes de Pilates</a></span></span><span class="menu-item"><a href="collections.html">Collections <i class="caret"></i></a><span class="submenu"><a href="collections.html">Tout voir</a><a href="collection-matching.html">Matching duo</a><a href="collection-animaux.html">Animaux</a><a href="collection-astrologie.html">Astrologie</a><a href="collection-pays.html">Pays & Origines</a><a href="collection-mots.html">Mots & Messages</a><a href="collection-symboles.html">Symboles & Fleurs</a><a href="collection-music.html">Music & Culture</a></span></span><a href="sur-mesure.html">Personnalisation</a><a href="professionnels.html">Professionnels</a><a href="animations.html">Animations & événements</a><a href="contact.html">Contact</a>
     </nav>
     <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span></button>
   </div>
@@ -1137,13 +1141,13 @@ header{background:var(--ivoire)}
       <div class="act-photo"><img id="visu" src="img/motif-1.svg" alt="Motif Pays & Origines"></div>
       <p class="acompte" style="margin-top:12px">Visuel provisoire, à remplacer par vos motifs.</p>
 
-      <div class="apercu">
-        <div class="kicker" style="margin-bottom:10px">Aperçu</div>
-        <svg viewBox="0 0 300 300" role="img" aria-label="Aperçu de la personnalisation">
-          <path id="ap-tee" d="M105,40 L85,48 L45,70 L58,98 L78,86 L78,250 L222,250 L222,86 L242,98 L255,70 L215,48 L195,40 Q150,58 105,40 Z" fill="#F7F5F0" stroke="#E8E2D9" stroke-width="1.5"/>
-          <text id="ap-texte" x="150" y="150" text-anchor="middle" font-size="22" fill="#C0355C" font-family="'Cormorant Garamond',serif">Votre texte</text>
-        </svg>
-        <p class="acompte" style="margin-top:8px">Aperçu indicatif : le rendu final dépend du textile et de la broderie.</p>
+      <div class="tinfo" id="textile-info">
+        <div class="tinfo-photo" id="tinfo-photo"><img id="tinfo-img" src="" alt=""></div>
+        <div>
+          <div class="tinfo-nom" id="tinfo-nom"></div>
+          <p class="tinfo-desc" id="tinfo-desc"></p>
+          <a class="tinfo-lien" id="tinfo-lien" href="#">Voir la fiche produit</a>
+        </div>
       </div>
     </div>
 
@@ -1153,13 +1157,13 @@ header{background:var(--ivoire)}
       <p style="color:#6B6560;font-size:12.5px;margin-bottom:8px">Broderie incluse dans le prix</p>
 
       <div class="opt-bloc" style="margin-top:28px">
-        <h4>Motif *</h4>
-        <div class="positions" id="designs"><button type="button" class="pos-btn" data-v="France" data-img="img/motif-1.svg">France</button><button type="button" class="pos-btn" data-v="Italie" data-img="img/motif-2.svg">Italie</button><button type="button" class="pos-btn" data-v="Japon" data-img="img/motif-3.svg">Japon</button><button type="button" class="pos-btn" data-v="Brésil" data-img="img/motif-4.svg">Brésil</button><button type="button" class="pos-btn" data-v="Maroc" data-img="img/motif-5.svg">Maroc</button><button type="button" class="pos-btn" data-v="Portugal" data-img="img/motif-6.svg">Portugal</button></div>
+        <h4>Textile *</h4>
+        <div class="positions" id="textiles"></div>
       </div>
 
       <div class="opt-bloc">
-        <h4>Textile *</h4>
-        <div class="positions" id="textiles"></div>
+        <h4>Motif *</h4>
+        <div class="positions" id="designs"><button type="button" class="pos-btn" data-v="France" data-img="img/motif-1.svg">France</button><button type="button" class="pos-btn" data-v="Italie" data-img="img/motif-2.svg">Italie</button><button type="button" class="pos-btn" data-v="Japon" data-img="img/motif-3.svg">Japon</button><button type="button" class="pos-btn" data-v="Brésil" data-img="img/motif-4.svg">Brésil</button><button type="button" class="pos-btn" data-v="Maroc" data-img="img/motif-5.svg">Maroc</button><button type="button" class="pos-btn" data-v="Portugal" data-img="img/motif-6.svg">Portugal</button></div>
       </div>
 
       <div class="opt-bloc">
@@ -1205,44 +1209,43 @@ header{background:var(--ivoire)}
 <script>
 const COLLECTION = "Pays & Origines";
 const TEXTILES = [["T-shirt",29],["Sweat",55],["Hoodie",69],["Casquette",27],["Tote bag",22]];
-const ST = {design:'',textile:'',prix:0,couleur:'',taille:'',fil:'',emp:'',police:''};
-const AP_HEX={"Blanc":"#F7F5F0","Écru":"#EFE6D6","Noir":"#1E1E1E","Bleu marine":"#2C3A55","Sable":"#E4D9C7","Gris chiné":"#B7B5B0"};
-const AP_FONT={"Classique":"'Cormorant Garamond',serif","Magique":"'Parisienne',cursive","Linéaire":"'Jost',sans-serif"};
-function apercu(){
-  const tee=g('ap-tee'), t=g('ap-texte');
-  const c=document.querySelector('#couleurs .pastille.on');
-  if(c) tee.setAttribute('fill', AP_HEX[c.dataset.v] || c.dataset.hex);
-  const f=document.querySelector('#fils .pastille.on');
-  if(f) t.setAttribute('fill', f.dataset.hex);
-  const val=g('txt').value.trim();
-  t.textContent = val || 'Votre texte';
-  t.setAttribute('font-family', AP_FONT[ST.police] || "'Cormorant Garamond',serif");
-  if(ST.police==='Linéaire'){ t.setAttribute('letter-spacing','2'); t.style.textTransform='uppercase'; t.setAttribute('font-size','14'); }
-  else { t.setAttribute('letter-spacing','0'); t.style.textTransform='none'; t.setAttribute('font-size','22'); }
-  if(ST.emp==='Cœur'){ t.setAttribute('x','182'); t.setAttribute('y','150'); }
-  else { t.setAttribute('x','150'); t.setAttribute('y','150'); }
+const TINFO={
+ "T-shirt":{img:"/img/prod/tshirt-classic.webp",desc:"Jersey 190 g/m², coupe droite.",href:"/t-shirt-classic.html"},
+ "Sweat":{img:"/img/prod/sweat-classic.webp",desc:"Molleton gratté 280 g/m², sans capuche.",href:"/sweat-classic.html"},
+ "Hoodie":{img:"/img/prod/hoodie-premium.webp",desc:"Molleton 450 g/m², coupe oversize, à capuche.",href:"/hoodie-premium.html"},
+ "Casquette":{img:"/img/prod/casquette.webp",desc:"Twill de coton brossé 260 g/m², brodée sur la face avant.",href:"/casquette.html"},
+ "Tote bag":{img:"/img/prod/tote-bag.webp",desc:"Toile de coton 140 g/m², 38 × 42 cm, anses longues.",href:"/tote-bag.html"}
+};
+function majTextile(nom){
+  const i=TINFO[nom]; if(!i) return;
+  const ph=g('tinfo-photo'), im=g('tinfo-img');
+  g('tinfo-nom').textContent=nom;
+  g('tinfo-desc').textContent=i.desc;
+  g('tinfo-lien').href=i.href;
+  if(i.img){ im.src=i.img; im.alt=nom+' — FrenchyBrod'; ph.style.display=''; }
+  else { ph.style.display='none'; im.removeAttribute('src'); }
 }
+const ST = {design:'',textile:'',prix:0,couleur:'',taille:'',fil:'',emp:'',police:''};
 
 function choose(boxId, cb){
   const box=document.getElementById(boxId);
   box.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
-    box.querySelectorAll('button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); cb(b); apercu();
+    box.querySelectorAll('button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); cb(b);
   }));
   const first=box.querySelector('button'); if(first) first.click();
 }
 choose('designs', b=>{ ST.design=b.dataset.v; document.getElementById('visu').src=b.dataset.img; });
 choose('couleurs', b=>{ ST.couleur=b.dataset.v; });
 {const box=document.getElementById('textiles'); TEXTILES.forEach(t=>{const b=document.createElement('button'); b.type='button'; b.className='pos-btn'; b.dataset.v=t[0]; b.textContent=t[0]; box.appendChild(b);});}
-choose('textiles', b=>{ ST.textile=b.dataset.v; ST.prix=(TEXTILES.find(t=>t[0]===b.dataset.v)||[0,29])[1]; document.getElementById('prix').textContent = ST.prix + ' €'; });
+choose('textiles', b=>{ ST.textile=b.dataset.v; ST.prix=(TEXTILES.find(t=>t[0]===b.dataset.v)||[0,29])[1]; document.getElementById('prix').textContent = ST.prix + ' €'; majTextile(b.dataset.v); });
 choose('tailles', b=>{ ST.taille=b.dataset.v; });
 choose('fils', b=>{ ST.fil=b.dataset.v; document.getElementById('fil-nom').textContent=b.title; });
 choose('emplacements', b=>{ ST.emp=b.dataset.v; });
 choose('polices', b=>{ ST.police=b.dataset.v; });
 
 function g(id){return document.getElementById(id);}
-g('txt').addEventListener('input',apercu);
 g('ajouter').addEventListener('click',()=>{
-  if(!ST.design||!ST.textile||!ST.couleur||!ST.taille||!ST.fil||!ST.emp||!ST.police){ alert('Choisissez le motif, la couleur, la taille, le fil, la position et la police.'); return; }
+  if(!ST.design||!ST.textile||!ST.couleur||!ST.taille||!ST.fil||!ST.emp||!ST.police){ alert('Choisissez le textile, le motif, la couleur, la taille, le fil, la position et la police.'); return; }
   const txt=g('txt').value.trim();
   FB.add({ id:'collection-'+COLLECTION+'-'+ST.design, nom:ST.textile+' — '+ST.design, prix:ST.prix, qte:1, texte:txt,
     options:['Collection '+COLLECTION, ST.textile, 'Motif '+ST.design, 'Coloris '+ST.couleur, 'Taille '+ST.taille, 'Fil '+ST.fil, 'Position '+ST.emp, 'Police '+ST.police, 'Texte '+(txt||'—')] });
