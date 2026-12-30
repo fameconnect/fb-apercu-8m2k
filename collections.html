@@ -1092,6 +1092,11 @@ header{background:var(--ivoire)}
 /* formulaire pro : blocs numérotés, même style que la demande personnalisation */
 .form-bloc{border-top:1px solid var(--ligne);padding-top:26px;margin-top:26px}
 .form-bloc:first-of-type{border-top:0;padding-top:0;margin-top:0}
+
+.univ-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px 30px}
+.univ-grid .act-photo{aspect-ratio:1/1;margin-bottom:14px}
+.univ-grid .act-carte h3{font-size:26px}
+@media(max-width:760px){.univ-grid{grid-template-columns:1fr;gap:30px}}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
@@ -1127,12 +1132,23 @@ header{background:var(--ivoire)}
 <section class="page-head">
   <div class="wrap">
     <div class="kicker">Collections</div>
-    <h1>Nos collections de motifs.</h1>
-    <p>Choisissez votre collection, votre motif, votre textile.</p>
+    <h1>Des motifs à choisir. Des pièces à personnaliser.</h1>
+    <p>Découvrez nos collections de broderies et choisissez le textile qui vous ressemble.</p>
   </div>
 </section>
-<section style="padding:70px 0 90px">
-  <div class="wrap"><div class="grille-3"><a href="collection-matching.html" class="act-carte"><div class="act-photo"><img src="img/motif-1.svg" alt="Collection Matching duo" loading="lazy"></div><h3>Matching duo</h3><p>Deux pièces, un même motif. Un pour elle, un pour lui.</p><span class="lien-fleche">Choisir un motif</span></a><a href="collection-animaux.html" class="act-carte"><div class="act-photo"><img src="img/motif-2.svg" alt="Collection Animaux" loading="lazy"></div><h3>Animaux</h3><p>Chiens, chats, races.</p><span class="lien-fleche">Choisir un motif</span></a><a href="collection-astrologie.html" class="act-carte"><div class="act-photo"><img src="img/motif-3.svg" alt="Collection Astrologie" loading="lazy"></div><h3>Astrologie</h3><p>Signes et constellations.</p><span class="lien-fleche">Choisir un motif</span></a><a href="collection-pays.html" class="act-carte"><div class="act-photo"><img src="img/motif-4.svg" alt="Collection Pays & Origines" loading="lazy"></div><h3>Pays & Origines</h3><p>Drapeaux, villes, pays.</p><span class="lien-fleche">Choisir un motif</span></a><a href="collection-mots.html" class="act-carte"><div class="act-photo"><img src="img/motif-5.svg" alt="Collection Mots & Messages" loading="lazy"></div><h3>Mots & Messages</h3><p>Prénoms, citations, mots.</p><span class="lien-fleche">Choisir un motif</span></a><a href="collection-symboles.html" class="act-carte"><div class="act-photo"><img src="img/motif-6.svg" alt="Collection Symboles & Fleurs" loading="lazy"></div><h3>Symboles & Fleurs</h3><p>Cœurs, soleils, étoiles, fleurs.</p><span class="lien-fleche">Choisir un motif</span></a><a href="collection-music.html" class="act-carte"><div class="act-photo"><img src="img/motif-7.svg" alt="Collection Music & Culture" loading="lazy"></div><h3>Music & Culture</h3><p>Univers musicaux, créations originales.</p><span class="lien-fleche">Choisir un motif</span></a></div></div>
+
+<section style="padding:60px 0 90px">
+  <div class="wrap">
+    <div class="univ-grid">
+      <a href="collection-matching.html" class="act-carte"><div class="act-photo"><img src="img/prod/matching-2.webp" alt="Matching duo — deux pièces assorties brodées" loading="lazy"></div><h3>Matching duo</h3><p>Deux pièces assorties.</p><span class="lien-fleche">Choisir un motif</span></a>
+      <a href="collection-animaux.html" class="act-carte"><div class="act-photo"><img src="img/prod/hoodie-premium-2.webp" alt="Collection Animaux — chien brodé sur sweat" loading="lazy"></div><h3>Animaux</h3><p>Vos compagnons brodés.</p><span class="lien-fleche">Choisir un motif</span></a>
+      <a href="collection-astrologie.html" class="act-carte"><div class="act-photo"><img src="img/motif-1.svg" alt="Collection Astrologie — signes et constellations" loading="lazy"></div><h3>Astrologie</h3><p>Signes et constellations.</p><span class="lien-fleche">Choisir un motif</span></a>
+      <a href="collection-pays.html" class="act-carte"><div class="act-photo"><img src="img/motif-4.svg" alt="Collection Pays et Origines" loading="lazy"></div><h3>Pays &amp; Origines</h3><p>Vos racines à porter.</p><span class="lien-fleche">Choisir un motif</span></a>
+      <a href="collection-mots.html" class="act-carte"><div class="act-photo"><img src="img/prod/tshirt-premium.webp" alt="Collection Mots et Messages — liste de mots brodée sur t-shirt" loading="lazy"></div><h3>Mots &amp; Messages</h3><p>Des mots qui vous ressemblent.</p><span class="lien-fleche">Choisir un motif</span></a>
+      <a href="collection-symboles.html" class="act-carte"><div class="act-photo"><img src="img/prod/sweat-classic.webp" alt="Collection Symboles et Fleurs — cœur brodé sur sweat" loading="lazy"></div><h3>Symboles &amp; Fleurs</h3><p>Des motifs délicats.</p><span class="lien-fleche">Choisir un motif</span></a>
+      <a href="collection-music.html" class="act-carte"><div class="act-photo"><img src="img/motif-7.svg" alt="Collection Music et Culture" loading="lazy"></div><h3>Music &amp; Culture</h3><p>Univers musicaux, créations originales.</p><span class="lien-fleche">Choisir un motif</span></a>
+    </div>
+  </div>
 </section>
 
 <footer>
