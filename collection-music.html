@@ -102,9 +102,9 @@ section{padding:92px 0}
 
 /* animations */
 .anim{background:var(--brun);color:var(--creme)}
-.anim .s-tete h2{color:var(--ivoire)}
-.anim .s-tete p{color:#c9b8a6}
-.anim .lien-fleche{border-color:var(--creme)}
+.anim .s-tete h2{color:var(--encre)}
+.anim .s-tete p{color:var(--gris)}
+.anim .lien-fleche{border-color:var(--encre)}
 .cartes-anim{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .carte-anim{border:1px solid rgba(241,233,220,.28);padding:38px 32px}
 .carte-anim h3{font-family:"cormorant garamond",serif;font-size:26px;font-weight:400;margin-bottom:10px}
@@ -1122,7 +1122,7 @@ header{background:var(--ivoire)}
   </div>
   <div class="wrap nav-bas">
     <nav class="menu" id="menu">
-      <span class="menu-item"><a href="vestiaire.html">Vestiaire <i class="caret"></i></a><span class="submenu"><a href="vestiaire.html">Tout voir</a><a href="tshirts.html">T-shirts</a><a href="polos.html">Polo</a><a href="matching.html">Matching duo</a><a href="sweatshirts.html">Sweats</a><a href="casquettes.html">Casquettes</a><a href="accessoires.html">Accessoires</a><a href="maison.html">Maison</a><a href="sport-pilates.html">Chaussettes de Pilates</a></span></span><span class="menu-item"><a href="collections.html">Collections <i class="caret"></i></a><span class="submenu"><a href="collections.html">Tout voir</a><a href="collection-matching.html">Matching duo</a><a href="collection-animaux.html">Animaux</a><a href="collection-astrologie.html">Astrologie</a><a href="collection-pays.html">Pays & Origines</a><a href="collection-mots.html">Mots & Messages</a><a href="collection-symboles.html">Symboles & Fleurs</a><a href="collection-music.html">Music & Culture</a></span></span><a href="sur-mesure.html">Sur mesure</a><a href="professionnels.html">Professionnels</a><a href="animations.html">Animations & événements</a><a href="contact.html">Contact</a>
+      <span class="menu-item"><a href="vestiaire.html">Vestiaire <i class="caret"></i></a><span class="submenu"><a href="vestiaire.html">Tout voir</a><a href="tshirts.html">T-shirts</a><a href="polos.html">Polo</a><a href="matching.html">Duo matching</a><a href="sweatshirts.html">Sweats</a><a href="casquettes.html">Casquettes</a><a href="accessoires.html">Accessoires</a><a href="maison.html">Maison</a><a href="sport-pilates.html">Chaussettes de Pilates</a></span></span><span class="menu-item"><a href="collections.html">Collections <i class="caret"></i></a><span class="submenu"><a href="collections.html">Tout voir</a><a href="collection-matching.html">Matching duo</a><a href="collection-animaux.html">Animaux</a><a href="collection-astrologie.html">Astrologie</a><a href="collection-pays.html">Pays & Origines</a><a href="collection-mots.html">Mots & Messages</a><a href="collection-symboles.html">Symboles & Fleurs</a><a href="collection-music.html">Music & Culture</a></span></span><a href="sur-mesure.html">Sur mesure</a><a href="professionnels.html">Professionnels</a><a href="animations.html">Animations & événements</a><a href="contact.html">Contact</a>
     </nav>
     <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span></button>
   </div>
@@ -1140,7 +1140,7 @@ header{background:var(--ivoire)}
     <div>
       <div class="act-photo"><img id="visu" src="img/motif-1.svg" alt="Motif Music & Culture"></div>
 
-      <div class="tinfo" id="textile-info">
+      <div class="tinfo" id="textile-info" style="display:none">
         <div class="tinfo-photo" id="tinfo-photo"><img id="tinfo-img" src="" alt=""></div>
         <div>
           <div class="tinfo-nom" id="tinfo-nom"></div>
@@ -1151,7 +1151,7 @@ header{background:var(--ivoire)}
     </div>
 
     <div>
-      <div style="font-family:'Cormorant Garamond',serif;font-size:30px;margin-bottom:6px"><span id="prix">29 €</span> <span style="font-family:'Jost',sans-serif;font-size:13px;color:#6B6560">la pièce</span></div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:30px;margin-bottom:6px"><span id="prix">dès 29 €</span> <span style="font-family:'Jost',sans-serif;font-size:13px;color:#6B6560">la pièce</span></div>
       <p style="color:#6B6560;font-size:15px;margin-bottom:6px">Univers musicaux, créations originales.</p>
       <p style="color:#6B6560;font-size:12.5px;margin-bottom:8px">Broderie incluse dans le prix</p>
 
@@ -1207,16 +1207,17 @@ header{background:var(--ivoire)}
 
 <script>
 const COLLECTION = "Music & Culture";
-const TEXTILES = [["T-shirt",29],["Sweat",55],["Hoodie",69],["Casquette",27],["Tote bag",22]];
+const TEXTILES = [["T-shirt Classic",29],["Sweat Classic",55],["Hoodie Premium",59],["Casquette",27],["Tote bag",22]];
 const TINFO={
- "T-shirt":{img:"img/prod/tshirt-classic.webp",desc:"Jersey 190 g/m², coupe droite.",href:"t-shirt-classic.html"},
- "Sweat":{img:"img/prod/sweat-classic.webp",desc:"Molleton gratté 280 g/m², sans capuche.",href:"sweat-classic.html"},
- "Hoodie":{img:"img/prod/hoodie-premium.webp",desc:"Molleton 450 g/m², coupe oversize, à capuche.",href:"hoodie-premium.html"},
+ "T-shirt Classic":{img:"img/prod/tshirt-classic.webp",desc:"Jersey 190 g/m², coupe droite.",href:"t-shirt-classic.html"},
+ "Sweat Classic":{img:"img/prod/sweat-classic.webp",desc:"Molleton gratté 280 g/m², sans capuche.",href:"sweat-classic.html"},
+ "Hoodie Premium":{img:"img/prod/hoodie-premium.webp",desc:"Molleton 450 g/m², coupe oversize, à capuche.",href:"hoodie-premium.html"},
  "Casquette":{img:"img/prod/casquette.webp",desc:"Twill de coton brossé 260 g/m², brodée sur la face avant.",href:"casquette.html"},
  "Tote bag":{img:"img/prod/tote-bag.webp",desc:"Toile de coton 140 g/m², 38 × 42 cm, anses longues.",href:"tote-bag.html"}
 };
 function majTextile(nom){
   const i=TINFO[nom]; if(!i) return;
+  g('textile-info').style.display='';
   const ph=g('tinfo-photo'), im=g('tinfo-img');
   g('tinfo-nom').textContent=nom;
   g('tinfo-desc').textContent=i.desc;
@@ -1226,18 +1227,18 @@ function majTextile(nom){
 }
 const ST = {design:'',textile:'',prix:0,couleur:'',taille:'',fil:'',emp:'',police:''};
 
-function choose(boxId, cb){
+function choose(boxId, cb, auto){
   const box=document.getElementById(boxId);
   box.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
     box.querySelectorAll('button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); cb(b);
   }));
-  const first=box.querySelector('button'); if(first) first.click();
+  if(auto!==false){ const first=box.querySelector('button'); if(first) first.click(); }
 }
 choose('designs', b=>{ ST.design=b.dataset.v; document.getElementById('visu').src=b.dataset.img; });
 choose('couleurs', b=>{ ST.couleur=b.dataset.v; });
 {const box=document.getElementById('textiles'); TEXTILES.forEach(t=>{const b=document.createElement('button'); b.type='button'; b.className='pos-btn'; b.dataset.v=t[0]; b.textContent=t[0]; box.appendChild(b);});}
-choose('textiles', b=>{ ST.textile=b.dataset.v; ST.prix=(TEXTILES.find(t=>t[0]===b.dataset.v)||[0,29])[1]; document.getElementById('prix').textContent = ST.prix + ' €'; majTextile(b.dataset.v); });
-choose('tailles', b=>{ ST.taille=b.dataset.v; });
+choose('textiles', b=>{ ST.textile=b.dataset.v; ST.prix=(TEXTILES.find(t=>t[0]===b.dataset.v)||[0,29])[1]; document.getElementById('prix').textContent = ST.prix + ' €'; majTextile(b.dataset.v); }, false);
+choose('tailles', b=>{ ST.taille=b.dataset.v; }, false);
 choose('fils', b=>{ ST.fil=b.dataset.v; document.getElementById('fil-nom').textContent=b.title; });
 choose('emplacements', b=>{ ST.emp=b.dataset.v; });
 choose('polices', b=>{ ST.police=b.dataset.v; });
@@ -1245,6 +1246,7 @@ choose('polices', b=>{ ST.police=b.dataset.v; });
 function g(id){return document.getElementById(id);}
 g('ajouter').addEventListener('click',()=>{
   if(!ST.design||!ST.textile||!ST.couleur||!ST.taille||!ST.fil||!ST.emp||!ST.police){ alert('Choisissez le textile, le motif, la couleur, la taille, le fil, la position et la police.'); return; }
+  if(ST.fil==='Blanc' && ['Blanc','Blanc cassé','Naturel','Écru','Ivoire'].indexOf(ST.couleur)>=0){ alert('Fil blanc sur un textile clair : choisissez une autre couleur de fil.'); return; }
   const txt=g('txt').value.trim();
   FB.add({ id:'collection-'+COLLECTION+'-'+ST.design, nom:ST.textile+' — '+ST.design, prix:ST.prix, qte:1, texte:txt,
     options:['Collection '+COLLECTION, ST.textile, 'Motif '+ST.design, 'Coloris '+ST.couleur, 'Taille '+ST.taille, 'Fil '+ST.fil, 'Position '+ST.emp, 'Police '+ST.police, 'Texte '+(txt||'—')] });

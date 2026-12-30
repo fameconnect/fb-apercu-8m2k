@@ -102,9 +102,9 @@ section{padding:92px 0}
 
 /* animations */
 .anim{background:var(--brun);color:var(--creme)}
-.anim .s-tete h2{color:var(--ivoire)}
-.anim .s-tete p{color:#c9b8a6}
-.anim .lien-fleche{border-color:var(--creme)}
+.anim .s-tete h2{color:var(--encre)}
+.anim .s-tete p{color:var(--gris)}
+.anim .lien-fleche{border-color:var(--encre)}
 .cartes-anim{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .carte-anim{border:1px solid rgba(241,233,220,.28);padding:38px 32px}
 .carte-anim h3{font-family:"cormorant garamond",serif;font-size:26px;font-weight:400;margin-bottom:10px}
@@ -1118,7 +1118,7 @@ header{background:var(--ivoire)}
   </div>
   <div class="wrap nav-bas">
     <nav class="menu" id="menu">
-      <span class="menu-item"><a href="vestiaire.html">Vestiaire <i class="caret"></i></a><span class="submenu"><a href="vestiaire.html">Tout voir</a><a href="tshirts.html">T-shirts</a><a href="polos.html">Polo</a><a href="matching.html">Matching duo</a><a href="sweatshirts.html">Sweats</a><a href="casquettes.html">Casquettes</a><a href="accessoires.html">Accessoires</a><a href="maison.html">Maison</a><a href="sport-pilates.html">Chaussettes de Pilates</a></span></span><span class="menu-item"><a href="collections.html">Collections <i class="caret"></i></a><span class="submenu"><a href="collections.html">Tout voir</a><a href="collection-matching.html">Matching duo</a><a href="collection-animaux.html">Animaux</a><a href="collection-astrologie.html">Astrologie</a><a href="collection-pays.html">Pays & Origines</a><a href="collection-mots.html">Mots & Messages</a><a href="collection-symboles.html">Symboles & Fleurs</a><a href="collection-music.html">Music & Culture</a></span></span><a href="sur-mesure.html">Sur mesure</a><a href="professionnels.html">Professionnels</a><a href="animations.html">Animations & événements</a><a href="contact.html">Contact</a>
+      <span class="menu-item"><a href="vestiaire.html">Vestiaire <i class="caret"></i></a><span class="submenu"><a href="vestiaire.html">Tout voir</a><a href="tshirts.html">T-shirts</a><a href="polos.html">Polo</a><a href="matching.html">Duo matching</a><a href="sweatshirts.html">Sweats</a><a href="casquettes.html">Casquettes</a><a href="accessoires.html">Accessoires</a><a href="maison.html">Maison</a><a href="sport-pilates.html">Chaussettes de Pilates</a></span></span><span class="menu-item"><a href="collections.html">Collections <i class="caret"></i></a><span class="submenu"><a href="collections.html">Tout voir</a><a href="collection-matching.html">Matching duo</a><a href="collection-animaux.html">Animaux</a><a href="collection-astrologie.html">Astrologie</a><a href="collection-pays.html">Pays & Origines</a><a href="collection-mots.html">Mots & Messages</a><a href="collection-symboles.html">Symboles & Fleurs</a><a href="collection-music.html">Music & Culture</a></span></span><a href="sur-mesure.html">Sur mesure</a><a href="professionnels.html">Professionnels</a><a href="animations.html">Animations & événements</a><a href="contact.html">Contact</a>
     </nav>
     <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span></button>
   </div>
@@ -1133,12 +1133,12 @@ header{background:var(--ivoire)}
 <script>
 let etape = 1;
 const IMG = {
-  't-shirt-classic':'img/prod/tshirt-classic.webp','t-shirt-premium':'img/prod/tshirt-premium.webp',
+  'tshirt-classic':'img/prod/tshirt-classic.webp','tshirt-premium':'img/prod/tshirt-premium.webp',
   'sweat-classic':'img/prod/sweat-classic.webp','hoodie-classic':'img/prod/hoodie-classic.webp',
   'hoodie-premium':'img/prod/hoodie-premium.webp','polo':'img/prod/polo.webp',
   'casquette':'img/prod/casquette.webp','peignoir':'img/prod/peignoir-4.webp',
-  'sac':'img/prod/sac-detail.webp','tote-bag':'img/prod/anim-3.webp',
-  'trousse':'img/trousse.jpg','serviette-de-bain':'img/prod/trousse.jpg','chaussettes-pilates':'img/prod/socks-1.webp',
+  'sac':'img/textile.jpg','tote-bag':'img/prod/tote-bag.webp',
+  'trousse':'img/trousse.jpg','chaussettes-pilates':'img/prod/socks-1.webp',
   'matching':'img/prod/matching-1.webp','duo':'img/prod/matching-2.webp'
 };
 function visuel(it){
@@ -1176,7 +1176,8 @@ function recapHtml(total,remise,lignesRemise,port,totalTxt,reste,net){
     h+='<button class="r-retour" type="button" onclick="etape=1;render()">← Retour au panier</button>';
   }
   h+='<a class="r-cont" href="vestiaire.html">Continuer mes achats</a>';
-  h+='<p class="r-mention">Pièce personnalisée : le droit de rétractation de 14 jours ne s'applique pas (art. L221-28 du Code de la consommation).</p>';
+  h+='<p class="r-mention"><b>Paiement :</b> vous recevrez un lien de paiement sécurisé (Stripe) après validation de votre visuel. Aucun prélèvement à cette étape.</p>';
+  h+='<p class="r-mention">Pièce personnalisée : le droit de rétractation de 14 jours ne s\'applique pas (art. L221-28 du Code de la consommation).</p>';
   h+='</aside>';
   return h;
 }
@@ -1192,7 +1193,7 @@ function render(){
   a.forEach(function(it){ total+=(it.prix||0)*(it.qte||1); });
   let remise=0, lignesRemise=[];
   const compteur = {};
-  a.forEach(it=>{ if(it.fam) compteur[it.fam]=(compteur[it.fam]||0)+1; });
+  a.forEach(it=>{ if(it.fam) compteur[it.fam]=(compteur[it.fam]||0)+(it.qte||1); });
   const OFFRES = { 'tshirt-premium':{n:'Matching — 2 T-shirts Premium', d:6},
                    'tshirt-classic':{n:'Matching — 2 T-shirts Classic', d:4},
                    'sweat-classic':{n:'Matching — 2 Sweats Classic', d:11} };
@@ -1202,7 +1203,7 @@ function render(){
   });
   const net = Math.max(0, total - remise);
   const totalTxt = total>0 ? net+' €' : 'sur devis';
-  const port = total>=70 ? 'Offerte' : (total>0 ? '5,95 €' : '—');
+  const port = net>=70 ? 'Offerte' : (total>0 ? '5,95 €' : '—');
   const reste = Math.max(0, 70 - net);
 
   let gauche = '<div class="pl-liste">'+lignes(a)+'</div>';

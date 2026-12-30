@@ -102,9 +102,9 @@ section{padding:92px 0}
 
 /* animations */
 .anim{background:var(--brun);color:var(--creme)}
-.anim .s-tete h2{color:var(--ivoire)}
-.anim .s-tete p{color:#c9b8a6}
-.anim .lien-fleche{border-color:var(--creme)}
+.anim .s-tete h2{color:var(--encre)}
+.anim .s-tete p{color:var(--gris)}
+.anim .lien-fleche{border-color:var(--encre)}
 .cartes-anim{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .carte-anim{border:1px solid rgba(241,233,220,.28);padding:38px 32px}
 .carte-anim h3{font-family:"cormorant garamond",serif;font-size:26px;font-weight:400;margin-bottom:10px}
@@ -1118,7 +1118,7 @@ header{background:var(--ivoire)}
   </div>
   <div class="wrap nav-bas">
     <nav class="menu" id="menu">
-      <span class="menu-item"><a href="vestiaire.html">Vestiaire <i class="caret"></i></a><span class="submenu"><a href="vestiaire.html">Tout voir</a><a href="tshirts.html">T-shirts</a><a href="polos.html">Polo</a><a href="matching.html">Matching duo</a><a href="sweatshirts.html">Sweats</a><a href="casquettes.html">Casquettes</a><a href="accessoires.html">Accessoires</a><a href="maison.html">Maison</a><a href="sport-pilates.html">Chaussettes de Pilates</a></span></span><span class="menu-item"><a href="collections.html">Collections <i class="caret"></i></a><span class="submenu"><a href="collections.html">Tout voir</a><a href="collection-matching.html">Matching duo</a><a href="collection-animaux.html">Animaux</a><a href="collection-astrologie.html">Astrologie</a><a href="collection-pays.html">Pays & Origines</a><a href="collection-mots.html">Mots & Messages</a><a href="collection-symboles.html">Symboles & Fleurs</a><a href="collection-music.html">Music & Culture</a></span></span><a href="sur-mesure.html">Sur mesure</a><a href="professionnels.html">Professionnels</a><a href="animations.html">Animations & événements</a><a href="contact.html">Contact</a>
+      <span class="menu-item"><a href="vestiaire.html">Vestiaire <i class="caret"></i></a><span class="submenu"><a href="vestiaire.html">Tout voir</a><a href="tshirts.html">T-shirts</a><a href="polos.html">Polo</a><a href="matching.html">Duo matching</a><a href="sweatshirts.html">Sweats</a><a href="casquettes.html">Casquettes</a><a href="accessoires.html">Accessoires</a><a href="maison.html">Maison</a><a href="sport-pilates.html">Chaussettes de Pilates</a></span></span><span class="menu-item"><a href="collections.html">Collections <i class="caret"></i></a><span class="submenu"><a href="collections.html">Tout voir</a><a href="collection-matching.html">Matching duo</a><a href="collection-animaux.html">Animaux</a><a href="collection-astrologie.html">Astrologie</a><a href="collection-pays.html">Pays & Origines</a><a href="collection-mots.html">Mots & Messages</a><a href="collection-symboles.html">Symboles & Fleurs</a><a href="collection-music.html">Music & Culture</a></span></span><a href="sur-mesure.html">Sur mesure</a><a href="professionnels.html">Professionnels</a><a href="animations.html">Animations & événements</a><a href="contact.html">Contact</a>
     </nav>
     <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span></button>
   </div>
@@ -1149,6 +1149,12 @@ header{background:var(--ivoire)}
       <p style="color:#2F2A26;font-size:13px;margin-bottom:8px">French terry 400 g/m² · 100 % coton</p>
 
       <div class="opt-bloc" style="margin-top:28px">
+        <div class="opt-bloc">
+        <h4>Taille *</h4>
+        <div class="carres" id="tailles"><button type="button" class="taille-btn" data-v="S">S</button><button type="button" class="taille-btn" data-v="L">L</button></div>
+      </div>
+
+      <div class="opt-bloc">
         <h4>Coloris du textile *</h4>
         <div class="rondes" id="couleurs"><button type="button" class="pastille" data-v="Blanc" data-hex="#F7F5F0" style="background:#F7F5F0" title="Blanc" aria-label="Blanc"></button><button type="button" class="pastille" data-v="Écru" data-hex="#EFE6D6" style="background:#EFE6D6" title="Écru" aria-label="Écru"></button><button type="button" class="pastille" data-v="Sable" data-hex="#D8CBB9" style="background:#D8CBB9" title="Sable" aria-label="Sable"></button></div>
       </div>
@@ -1196,18 +1202,18 @@ header{background:var(--ivoire)}
 const ST = {couleur:'',taille:'',fil:'',emp:'',police:''};
 const AP_HEX={"Blanc":"#F7F5F0","Écru":"#EFE6D6","Noir":"#1E1E1E","Bleu marine":"#2C3A55","Sable":"#E4D9C7","Gris chiné":"#B7B5B0","Naturel":"#EFE6D6","Marine":"#2C3A55"};
 const AP_FONT={"Classique":"'Cormorant Garamond',serif","Magique":"'Parisienne',cursive","Linéaire":"'Jost',sans-serif"};
-function choose(boxId, cb){
+function choose(boxId, cb, auto){
   const box=document.getElementById(boxId);
   box.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
     box.querySelectorAll('button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); cb(b); apercu();
   }));
-  const first=box.querySelector('button'); if(first) first.click();
+  if(auto!==false){ const first=box.querySelector('button'); if(first) first.click(); }
 }
 choose('couleurs', b=>{ ST.couleur=b.dataset.v; });
 choose('fils', b=>{ ST.fil=b.dataset.v; document.getElementById('fil-nom').textContent=b.title; });
 choose('emplacements', b=>{ ST.emp=b.dataset.v; });
 choose('polices', b=>{ ST.police=b.dataset.v; });
-if(document.getElementById('tailles')) choose('tailles', b=>{ ST.taille=b.dataset.v; });
+if(document.getElementById('tailles')) choose('tailles', b=>{ ST.taille=b.dataset.v; }, false);
 
 function g(id){return document.getElementById(id);}
 g('txt').addEventListener('input',apercu);apercu();
@@ -1231,7 +1237,7 @@ function apercu(){
   if(img) img.style.filter = FILT[ST.couleur]||'none';
 }g('ajouter').addEventListener('click',()=>{
   const txt=g('txt').value.trim();
-  const noTaille=true;
+  const noTaille=false;
   if(!ST.couleur||!ST.fil||!ST.emp||!ST.police||(!ST.taille&&!noTaille)){ alert('Choisissez le coloris, la taille, la couleur du fil, la position et la police.'); return; }
   if(!txt && true){ alert('Indiquez le texte à broder.'); return; }
   FB.add({ id:'peignoir.html', nom:'Peignoir', prix:59, qte:1, texte:txt,
