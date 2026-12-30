@@ -1242,7 +1242,7 @@ function render(){
     const a=FB.read(); let total=0;
     const recap=a.map(it=>{const q=it.qte||1;total+=(it.prix||0)*q;return '- '+it.nom+' x'+q+' ('+it.options.join(', ')+(it.texte?', texte : '+it.texte:'')+') : '+(it.prix?it.prix*q+' €':'sur devis');}).join(' | ');
     document.getElementById('recap-champ').value=recap;
-    document.getElementById('total-champ').value=(total>0?total+' €':'sur devis')+(total>=70?' — livraison offerte':' — frais de port à confirmer');
+    document.getElementById('total-champ').value=(total>0?total+' €':'sur devis')+(total>=70?' — livraison offerte':' — frais de port selon livraison');
     const b=document.getElementById('cmd-btn'); if(b){ b.disabled=true; b.textContent='Envoi…'; }
   });
 }
