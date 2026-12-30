@@ -13,6 +13,12 @@
         if (msg) msg.textContent = 'Merci de remplir les champs obligatoires (*).';
         return;
       }
+      var mail = form.querySelector('input[type="email"]');
+      if (mail && mail.value.trim() && !/^[^@\s]+@[^@\s]+\.[a-zA-Z]{2,}$/.test(mail.value.trim())) {
+        e.preventDefault();
+        if (msg) msg.textContent = 'Vérifiez votre adresse e-mail.';
+        return;
+      }
       var files = [];
       form.querySelectorAll('input[type="file"]').forEach(function (i) {
         Array.prototype.forEach.call(i.files || [], function (f) { files.push(f); });

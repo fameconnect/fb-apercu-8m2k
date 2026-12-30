@@ -195,7 +195,7 @@ section{padding:108px 0}
 .s-tete{margin-bottom:50px}
 .s-tete h2{font-size:clamp(28px,3.4vw,40px);line-height:1.12}
 .s-tete p{font-size:15px;color:#6B5B4E;line-height:1.75}
-.kicker{color:var(--terra);font-size:10.5px;letter-spacing:.26em;margin-bottom:20px;font-weight:400}
+.kicker{color:var(--terra);font-size:12px;letter-spacing:.26em;margin-bottom:20px;font-weight:400}
 .bandeau{background:var(--ivoire);border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne);color:var(--taupe);padding:17px 0}
 .bandeau .wrap{font-size:10.5px;letter-spacing:.16em}
 .bandeau i{background:var(--terra);width:4px;height:4px}
@@ -625,11 +625,11 @@ background-repeat:no-repeat;background-position:right 14px center;cursor:pointer
 /* sélecteurs visuels : pastilles, tailles, positions */
 .opt-bloc h4{font-family:"jost",sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--encre);margin-bottom:12px}
 .rondes{display:flex;flex-wrap:wrap;gap:12px}
-.pastille{width:34px;height:34px;border-radius:50%;border:1px solid var(--ligne);padding:0;cursor:pointer;transition:transform .2s}
+.pastille{width:38px;height:38px;border-radius:50%;border:1px solid var(--ligne);padding:0;cursor:pointer;transition:transform .2s}
 .pastille:hover{transform:scale(1.06)}
 .pastille.on{outline:1px solid var(--encre);outline-offset:3px}
 .fils-grille{max-width:352px;gap:10px}
-.fils-grille .pastille{width:30px;height:30px}
+.fils-grille .pastille{width:40px;height:40px}
 .carres{display:flex;gap:10px;flex-wrap:wrap}
 .taille-btn{min-width:46px;height:46px;border:1px solid var(--ligne);background:transparent;font-family:inherit;font-size:14px;color:var(--encre);cursor:pointer;transition:background .2s,border-color .2s}
 .taille-btn:hover{border-color:var(--sable)}
@@ -812,7 +812,6 @@ h4.lib em{font-style:normal;letter-spacing:0;text-transform:none;font-weight:300
 /* recherche en icone sur mobile */
 @media(max-width:820px){
   .head-r .panier{width:38px;height:38px;padding:0;font-size:0;text-indent:-999px;border-radius:50%;overflow:hidden;position:relative;flex:0 0 38px}
-  .head-r .panier::after{content:"";position:absolute;inset:0;background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" fill="none" stroke="%234b433c" stroke-width="1.6"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 l21 21"/></svg>') center/18px 18px no-repeat}
 }
 
 /* curseur quantité */
@@ -1067,7 +1066,8 @@ header{background:var(--ivoire)}
 @media(max-width:900px){
   .nav2{padding:16px 0}
   .nav2 .logo-center{font-size:23px;letter-spacing:.16em;padding-right:26px}
-  .nav2 .logo-aig{height:44px}
+  .nav2 .logo-aig{display:none}
+  .nav2 .logo-center{padding-right:0}
   .nav2 .head-r{right:16px;gap:14px}
   .nav-bas{position:absolute;top:10px;left:12px;padding:0;justify-content:flex-start;z-index:95}
   .nav-bas .menu{display:none}
@@ -1205,6 +1205,7 @@ header{background:var(--ivoire)}
         </div>
       </div>
       <div id="sm-msg" class="aide" style="min-height:20px" role="status"></div>
+      <p class="acompte" style="margin:0 0 14px">Vos informations servent uniquement à répondre à votre demande. <a href="confidentialite.html" style="border-bottom:1px solid currentColor">Politique de confidentialité</a>.</p>
       <button class="btn btn-plein" type="submit" id="sm-btn">Envoyer ma demande</button>
       <p class="acompte" style="margin-top:16px">Vous êtes une entreprise ? <a href="professionnels.html#f-pro" style="border-bottom:1px solid var(--ligne)">Le formulaire professionnels est ici.</a></p>
     </form>
