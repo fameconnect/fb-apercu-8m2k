@@ -992,6 +992,34 @@ h4.lib em{font-style:normal;letter-spacing:0;text-transform:none;font-weight:300
 /* bandeau d'avis cliquable */
 a.avis-bandeau{border-bottom:1px solid transparent;transition:border-color .3s}
 a.avis-bandeau:hover{border-color:var(--taupe)}
+/* en-tête épuré : logo centré, menu fin en dessous, loupe + panier à droite */
+header{background:var(--ivoire)}
+.nav2{position:relative;display:flex;align-items:center;justify-content:center;padding:22px 0 12px}
+.nav2 .logo-center{margin:0 auto;font-size:29px;letter-spacing:.2em;padding-right:32px;color:var(--encre)}
+.nav2 .logo-aig{height:52px;right:-4px}
+.nav2 .head-r{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:18px}
+.nav2 .head-loupe{border:0;background:none;cursor:pointer;color:var(--encre);padding:4px;display:flex}
+.panier{position:relative;display:inline-flex;color:var(--encre)}
+.panier-nb{position:absolute;top:-7px;right:-9px;min-width:16px;height:16px;border-radius:99px;background:var(--encre);color:var(--ivoire);font-size:9.5px;display:none;align-items:center;justify-content:center;padding:0 4px}
+.panier-nb.on{display:inline-flex}
+.nav-bas{display:flex;justify-content:center;padding:0 0 16px;position:relative}
+.nav-bas .menu{display:flex;gap:30px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;align-items:center;white-space:nowrap}
+.nav-bas .menu a{color:var(--encre)}
+@media(max-width:1100px){.nav-bas .menu{gap:20px;font-size:11px}}
+@media(max-width:900px){
+  .nav2{padding:16px 0}
+  .nav2 .logo-center{font-size:23px;letter-spacing:.16em;padding-right:26px}
+  .nav2 .logo-aig{height:44px}
+  .nav2 .head-r{right:16px;gap:14px}
+  .nav-bas{position:absolute;top:10px;left:12px;padding:0;justify-content:flex-start;z-index:95}
+  .nav-bas .menu{display:none}
+  .nav-bas .menu.open{display:flex}
+}
+
+.nav2 .logo-center{padding-right:52px}
+.nav2 .logo-aig{right:0}
+.nav2 .logo-center{padding-right:74px}
+.nav2 .logo-aig{height:46px;right:-6px}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
@@ -1003,25 +1031,24 @@ a.avis-bandeau:hover{border-color:var(--taupe)}
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-<div class="topbar">Brodé et expédié sous 5 jours ouvrés · Livraison offerte dès 70 € d'achat · Réponse sous 48 h ouvrées</div>
 <header>
-  <div class="wrap nav">
-    <a href="index.html" class="logo">FrenchyBrod<span>Atelier de broderie</span><img src="img/logo-aiguille.png" alt="" class="logo-aig"></a>
+  <div class="wrap nav2">
+    <a href="index.html" class="logo logo-center">FrenchyBrod<img src="img/logo-aiguille.png" alt="" class="logo-aig"></a>
+    <div class="head-r">
+      <button type="button" class="head-loupe" data-search aria-label="Rechercher une pièce">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg>
+      </button>
+      <a class="panier" href="panier.html" aria-label="Voir le panier">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+        <span id="panier-nb" class="panier-nb"></span>
+      </a>
+    </div>
+  </div>
+  <div class="wrap nav-bas">
     <nav class="menu" id="menu">
-      <a href="index.html">Accueil</a><span class="menu-item"><a href="vestiaire.html">Vestiaire <i class="caret"></i></a><span class="submenu"><a href="vestiaire.html">Tout voir</a><a href="tshirts.html">T-shirts</a><a href="sweatshirts.html">Sweats</a><a href="polos.html">Polos</a><a href="matching.html">Matching</a><a href="casquettes.html">Casquettes</a><a href="sport-pilates.html">Chaussettes de Pilates</a><a href="accessoires.html">Accessoires</a><a href="maison.html">Maison</a></span></span><span class="menu-item"><a href="collections.html">Collections <i class="caret"></i></a><span class="submenu"><a href="collections.html">Tout voir</a><a href="collection-matching.html">Matching duo</a><a href="collection-animaux.html">Animaux</a><a href="collection-astrologie.html">Astrologie</a><a href="collection-pays.html">Pays & Origines</a><a href="collection-mots.html">Mots & Messages</a><a href="collection-symboles.html">Symboles & Fleurs</a><a href="collection-music.html">Music & Culture</a></span></span><a href="sur-mesure.html">Sur mesure</a><a href="professionnels.html">Professionnels</a><a href="animations.html">Animations & événements</a><a href="contact.html">Contact</a>
+      <span class="menu-item"><a href="vestiaire.html">Vestiaire <i class="caret"></i></a><span class="submenu"><a href="vestiaire.html">Tout voir</a><a href="tshirts.html">T-shirts</a><a href="polos.html">Polo</a><a href="matching.html">Matching duo</a><a href="sweatshirts.html">Sweats</a><a href="casquettes.html">Casquettes</a><a href="accessoires.html">Accessoires</a><a href="maison.html">Maison</a><a href="sport-pilates.html">Chaussettes de Pilates</a></span></span><span class="menu-item"><a href="collections.html">Collections <i class="caret"></i></a><span class="submenu"><a href="collections.html">Tout voir</a><a href="collection-matching.html">Matching duo</a><a href="collection-animaux.html">Animaux</a><a href="collection-astrologie.html">Astrologie</a><a href="collection-pays.html">Pays & Origines</a><a href="collection-mots.html">Mots & Messages</a><a href="collection-symboles.html">Symboles & Fleurs</a><a href="collection-music.html">Music & Culture</a></span></span><a href="sur-mesure.html">Sur mesure</a><a href="professionnels.html">Professionnels</a><a href="animations.html">Animations & événements</a><a href="contact.html">Contact</a>
     </nav>
     <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span></button>
-    <div class="head-r">
-      <a class="insta" href="https://www.instagram.com/frenchybrod" target="_blank" rel="noopener" aria-label="Instagram FrenchyBrod">
-        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
-      </a>
-      <div class="head-search">
-        <input type="search" id="head-q" placeholder="Rechercher une pièce" aria-label="Rechercher une pièce ou une collection" autocomplete="off">
-        <button type="button" class="head-loupe" data-search aria-label="Rechercher">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg>
-        </button>
-      </div>
-    </div>
   </div>
 </header>
 
@@ -1030,9 +1057,8 @@ a.avis-bandeau:hover{border-color:var(--taupe)}
 </section>
 <section>
   <div class="wrap legal-page">
-    <p><span class="a-completer">page à compléter et à valider</span></p>
-    <h2>Validation du texte</h2><p>Le texte et les options sont validés par la cliente avant production : à compléter.</p><h2>Textile apporté</h2><p>Responsabilité en cas de casse, tache ou usure : à compléter.</p><h2>Annulation</h2><p>À compléter.</p>
-    <p style="margin-top:30px;font-size:13px;color:var(--taupe)">Dernière mise à jour : 27 décembre 2026 — version de travail, non publiée.</p>
+    <h2>Validation du texte</h2><p>Le texte, la police, la couleur du fil et les options sont récapitulés par écrit (e-mail ou téléphone) avant toute mise en broderie. La production ne démarre qu'après votre accord.</p><h2>Textile apporté</h2><p>Vous pouvez fournir votre propre textile. Si sa matière ou sa qualité ne permet pas une broderie propre, nous vous le signalons avant de commencer. Nous ne sommes pas responsables d'une casse, d'une tache ou d'une usure déjà présentes sur la pièce que vous apportez.</p><h2>Annulation</h2><p>Une commande peut être annulée sans frais tant que la broderie n'a pas été lancée. Une fois la pièce brodée, elle ne peut plus être annulée : il s'agit d'un article personnalisé.</p>
+    <p style="margin-top:30px;font-size:13px;color:var(--taupe)">Dernière mise à jour : 29 décembre 2026.</p>
   </div>
 </section>
 
@@ -1088,4 +1114,5 @@ m.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.m
 })();
 </script>
 <script src="forms.js"></script>
+<script src="panier.js"></script>
 </body></html>

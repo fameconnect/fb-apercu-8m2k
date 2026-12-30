@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0.6" y2="1">
+<stop offset="0" stop-color="#EFE4D4"/><stop offset="0.55" stop-color="#E6D8C6"/><stop offset="1" stop-color="#DCCBB5"/>
+</linearGradient></defs>
+<rect width="800" height="1000" fill="url(#g)"/>
+<circle cx="400" cy="500" r="250" fill="none" stroke="#A08D78" stroke-width="1" opacity=".35"/>
+<text x="400" y="590" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="330" fill="#A08D78" opacity=".78">♍</text>
+</svg>
