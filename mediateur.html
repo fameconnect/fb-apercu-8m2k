@@ -1028,6 +1028,22 @@ header{background:var(--ivoire)}
 .nav2 .logo-aig{right:0}
 .nav2 .logo-center{padding-right:74px}
 .nav2 .logo-aig{height:46px;right:-6px}
+
+/* en-tête mobile : logo aiguille + icônes (règles finales) */
+@media(max-width:900px){
+  .nav2 .logo-center{font-size:18px;letter-spacing:.07em;padding-right:30px}
+  .nav2 .logo-aig{display:block;height:30px;right:-2px}
+  .nav2 .head-r{right:8px;gap:8px}
+  .nav2 .panier{width:34px;height:34px;flex:0 0 34px}
+  .nav2 .head-loupe{padding:6px}
+}
+@media(max-width:380px){
+  .nav2 .logo-center{font-size:16px;letter-spacing:.05em;padding-right:26px}
+  .nav2 .logo-aig{height:26px}
+  .nav2 .head-r{right:6px;gap:6px}
+  .nav2 .panier{width:32px;height:32px;flex:0 0 32px}
+  .nav2 .head-loupe{padding:4px}
+}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
