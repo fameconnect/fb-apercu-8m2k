@@ -1158,7 +1158,7 @@ header{background:var(--ivoire)}
     </div>
 
     <div>
-      <div style="font-family:'Cormorant Garamond',serif;font-size:30px;margin-bottom:6px"><span id="prix-duo">dès 58 €</span> <span style="font-family:'Jost',sans-serif;font-size:13px;color:#6B6560">les deux pièces</span></div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:30px;margin-bottom:6px"><span id="prix-duo">dès 54 €</span> <span style="font-family:'Jost',sans-serif;font-size:13px;color:#6B6560">les deux pièces</span></div>
       <p style="color:#6B6560;font-size:15px;margin-bottom:6px">Deux pièces, un même univers : même motif, deux tailles.</p>
       <p style="color:#6B6560;font-size:12.5px;margin-bottom:8px">Broderie incluse dans le prix</p>
 
@@ -1222,9 +1222,9 @@ header{background:var(--ivoire)}
 </section>
 
 <script>
-const TEXTILES = [["Hoodie Premium",59],["Sweat Classic",55],["T-shirt Classic",29]];
+const TEXTILES = [["Hoodie Premium",59,0],["Sweat Classic",55,11],["T-shirt Classic",29,4]];
 const ST = {design:'',textile:'',prix:0,couleur:'',t1:'',t2:'',fil:'',police:'',manche:'Non'};
-function majPrixDuo(){ const p=ST.prix*2 + (ST.manche==='Oui'?10:0); document.getElementById('prix-duo').textContent = ST.prix ? p + ' €' : 'dès 58 €'; }
+function majPrixDuo(){ const r=(TEXTILES.find(t=>t[0]===ST.textile)||[0,0,0])[2]||0; const p=ST.prix*2 - r + (ST.manche==='Oui'?10:0); document.getElementById('prix-duo').textContent = ST.prix ? p + ' €' : 'dès 54 €'; }
 
 function choose(boxId, cb, auto){
   const box=document.getElementById(boxId);
@@ -1235,7 +1235,7 @@ function choose(boxId, cb, auto){
 }
 choose('designs', b=>{ ST.design=b.dataset.v; document.getElementById('visu').src=b.dataset.img; });
 {const box=document.getElementById('textiles'); TEXTILES.forEach(t=>{const b=document.createElement('button'); b.type='button'; b.className='pos-btn'; b.dataset.v=t[0]; b.textContent=t[0]; box.appendChild(b);});}
-choose('textiles', b=>{ ST.textile=b.dataset.v; ST.prix=(TEXTILES.find(t=>t[0]===b.dataset.v)||[0,69])[1]; majPrixDuo(); }, false);
+choose('textiles', b=>{ ST.textile=b.dataset.v; ST.prix=(TEXTILES.find(t=>t[0]===b.dataset.v)||[0,0,0])[1]; majPrixDuo(); }, false);
 choose('manche', b=>{ ST.manche=b.dataset.v; majPrixDuo(); });
 choose('couleurs', b=>{ ST.couleur=b.dataset.v; });
 choose('taille1', b=>{ ST.t1=b.dataset.v; }, false);
@@ -1248,8 +1248,9 @@ g('ajouter').addEventListener('click',()=>{
   if(!ST.design||!ST.textile||!ST.couleur||!ST.t1||!ST.t2||!ST.fil||!ST.police){ alert('Choisissez le motif, le textile, la couleur, les deux tailles, le fil et la police.'); return; }
   if(ST.fil==='Blanc' && ['Blanc','Blanc cassé','Naturel','Écru','Ivoire'].indexOf(ST.couleur)>=0){ alert('Fil blanc sur un textile clair : choisissez une autre couleur de fil.'); return; }
   const txt=g('txt').value.trim();
-  const xpx = ST.prix*2 + (ST.manche==='Oui'?10:0);
-  const xopts = ['Matching duo', ST.textile, 'Motif '+ST.design, 'Coloris '+ST.couleur, 'Tailles '+ST.t1+' et '+ST.t2, 'Fil '+ST.fil, 'Police '+ST.police, 'Texte '+(txt||'—')];
+  const remiseDuo = (TEXTILES.find(t=>t[0]===ST.textile)||[0,0,0])[2]||0;
+  const xpx = ST.prix*2 - remiseDuo + (ST.manche==='Oui'?10:0);
+  const xopts = ['Matching duo (remise incluse)', ST.textile, 'Motif '+ST.design, 'Coloris '+ST.couleur, 'Tailles '+ST.t1+' et '+ST.t2, 'Fil '+ST.fil, 'Police '+ST.police, 'Texte '+(txt||'—')];
   if(ST.manche==='Oui') xopts.push('Manche brodée (+5 € par pièce)');
   FB.add({ id:'duo-'+ST.design+'-'+ST.t1+'-'+ST.t2+(ST.manche==='Oui'?'-manche':''), nom:'Duo — '+ST.design+(ST.manche==='Oui'?' + manches brodées':''), prix:xpx, qte:1, texte:txt, options:xopts });
   (window.FBToast ? FBToast('Duo ajouté au panier', 'panier.html') : alert('Duo ajouté au panier.'));
