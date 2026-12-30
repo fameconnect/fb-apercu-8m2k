@@ -1007,13 +1007,21 @@ header{background:var(--ivoire)}
 @media(max-width:1100px){.nav-bas .menu{gap:20px;font-size:11px}}
 @media(max-width:900px){
   .nav2{padding:16px 0}
-  .nav2 .logo-center{font-size:23px;letter-spacing:.16em;padding-right:26px}
-  .nav2 .logo-aig{display:none}
-  .nav2 .logo-center{padding-right:0}
-  .nav2 .head-r{right:16px;gap:14px}
+  .nav2 .logo-center{font-size:18px;letter-spacing:.07em;padding-right:30px}
+  .nav2 .logo-aig{display:block;height:30px;right:-2px}
+  .nav2 .head-r{right:8px;gap:8px}
+  .nav2 .panier{width:34px;height:34px;flex:0 0 34px}
+  .nav2 .head-loupe{padding:6px}
   .nav-bas{position:absolute;top:10px;left:12px;padding:0;justify-content:flex-start;z-index:95}
   .nav-bas .menu{display:none}
   .nav-bas .menu.open{display:flex}
+}
+@media(max-width:380px){
+  .nav2 .logo-center{font-size:16px;letter-spacing:.05em;padding-right:26px}
+  .nav2 .logo-aig{height:26px}
+  .nav2 .head-r{right:6px;gap:6px}
+  .nav2 .panier{width:32px;height:32px;flex:0 0 32px}
+  .nav2 .head-loupe{padding:4px}
 }
 
 .nav2 .logo-center{padding-right:52px}
