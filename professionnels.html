@@ -1164,47 +1164,67 @@ header{background:var(--ivoire)}
   </div>
 </section>
 
-<section style="padding:66px 0">
-  <div class="wrap">
-    <div class="s-tete"><h2>Parlons de votre projet</h2><p>Réponse sous 48 heures ouvrées.</p></div>
-    <form class="form" id="f-pro" novalidate action="https://formsubmit.co/frenchybrod@gmail.com" method="post" enctype="multipart/form-data">
-      <input type="hidden" name="_subject" value="Demande de devis professionnel — FrenchyBrod">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="https://fameconnect.github.io/fb-apercu-8m2k/merci.html?type=pro">
-      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-      <div class="lib"><h4 class="lib" style="margin:0">VOS COORDONNÉES</h4></div>
-      <div class="deux">
-        <div><label for="p-ent">Entreprise *</label><input id="p-ent" name="Entreprise" required></div>
-        <div><label for="p-contact">Contact *</label><input id="p-contact" name="Contact" required></div>
-      </div>
-      <div class="deux">
-        <div><label for="p-mail">E-mail *</label><input id="p-mail" name="E-mail" type="email" required></div>
-        <div><label for="p-tel">Téléphone</label><input id="p-tel" name="Téléphone" type="tel"></div>
-      </div>
-      <div class="lib" style="margin-top:26px"><h4 class="lib" style="margin:0">VOTRE PROJET</h4></div>
-      <div><label for="p-type">Prestation</label><select id="p-type" name="Prestation"><option>Broderie de logo</option><option>Vêtements professionnels / uniformes</option><option>Linge hôtelier ou de santé</option><option>Accessoires personnalisés</option><option>Chaussettes antidérapantes</option><option>Cadeaux d'entreprise</option><option>Grande série</option></select></div>
-      <div class="deux">
-        <div><label for="p-produits">Produits</label><input id="p-produits" name="Produits"></div>
-        <div><label for="p-qte">Quantités</label><input id="p-qte" name="Quantités"></div>
-      </div>
-      <div class="lib" style="margin-top:26px"><h4 class="lib" style="margin:0">VOTRE DEMANDE</h4></div>
-      <div><label for="p-perso">Personnalisation</label><input id="p-perso" name="Personnalisation" placeholder="Texte, logo, emplacement, couleurs"></div>
-      <div class="deux">
-        <div><label for="p-logo">Logo ou fichiers</label>
+<section id="devis" style="padding:36px 0 84px">
+  <div class="wrap grille-2" style="align-items:start">
+    <div>
+      <div class="act-photo ap-photo" style="aspect-ratio:4/5"><img src="img/prod/pro-6.webp" alt="Chemises noires brodées pour un professionnel" loading="lazy"></div>
+      <p class="acompte" style="margin-top:16px">Broderie de logo, tenues d'équipe, linge et cadeaux d'entreprise.<br>Devis sous 48 h ouvrées, sans engagement.</p>
+    </div>
+    <div>
+      <div class="s-tete" style="margin-bottom:22px"><h2 style="font-size:clamp(26px,3vw,34px)">Parlons de votre projet</h2><p>Réponse sous 48 heures ouvrées.</p></div>
+
+      <form class="form" id="f-pro" novalidate action="https://formsubmit.co/frenchybrod@gmail.com" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="_subject" value="Demande de devis professionnel — FrenchyBrod">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://fameconnect.github.io/fb-apercu-8m2k/merci.html?type=pro">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+        <div class="deux">
+          <div><label for="p-ent">Entreprise *</label><input id="p-ent" name="Entreprise" required autocomplete="organization"></div>
+          <div><label for="p-contact">Contact *</label><input id="p-contact" name="Contact" required autocomplete="name"></div>
+        </div>
+        <div class="deux">
+          <div><label for="p-mail">Adresse e-mail *</label><input id="p-mail" name="E-mail" type="email" required autocomplete="email"></div>
+          <div><label for="p-tel">Téléphone <span class="fac">(facultatif)</span></label><input id="p-tel" name="Téléphone" type="tel" autocomplete="tel"></div>
+        </div>
+
+        <div>
+          <label>Prestation</label>
+          <div class="choix"><label><input type="radio" name="Prestation" value="Broderie de logo" checked><span>Broderie de logo</span></label><label><input type="radio" name="Prestation" value="Vêtements professionnels / uniformes"><span>Vêtements professionnels / uniformes</span></label><label><input type="radio" name="Prestation" value="Linge hôtelier ou de santé"><span>Linge hôtelier ou de santé</span></label><label><input type="radio" name="Prestation" value="Accessoires personnalisés"><span>Accessoires personnalisés</span></label><label><input type="radio" name="Prestation" value="Chaussettes antidérapantes"><span>Chaussettes antidérapantes</span></label><label><input type="radio" name="Prestation" value="Cadeaux d'entreprise"><span>Cadeaux d'entreprise</span></label><label><input type="radio" name="Prestation" value="Grande série"><span>Grande série</span></label><label><input type="radio" name="Prestation" value="Plusieurs prestations"><span>Plusieurs prestations</span></label></div>
+        </div>
+
+        <div class="deux">
+          <div><label for="p-produits">Produits <span class="fac">(facultatif)</span></label><input id="p-produits" name="Produits" placeholder="Vestes, polos, tabliers, serviettes…"></div>
+          <div>
+            <label>Quantités</label>
+            <div class="choix"><label><input type="radio" name="Quantités" value="10 à 30" checked><span>10 à 30</span></label><label><input type="radio" name="Quantités" value="31 à 100"><span>31 à 100</span></label><label><input type="radio" name="Quantités" value="101 à 300"><span>101 à 300</span></label><label><input type="radio" name="Quantités" value="Plus de 300"><span>Plus de 300</span></label></div>
+          </div>
+        </div>
+
+        <div>
+          <label>Délais souhaités</label>
+          <div class="choix"><label><input type="radio" name="Délais" value="Au plus vite" checked><span>Au plus vite</span></label><label><input type="radio" name="Délais" value="2 semaines"><span>2 semaines</span></label><label><input type="radio" name="Délais" value="Plus de 2 semaines"><span>Plus de 2 semaines</span></label></div>
+        </div>
+
+        <div><label for="p-perso">Personnalisation <span class="fac">(facultatif)</span></label><input id="p-perso" name="Personnalisation" placeholder="Texte, logo, emplacement, couleurs"></div>
+
+        <div>
+          <label for="p-logo">Logo ou fichiers <span class="fac">(facultatif)</span></label>
           <div class="fichier">
             <input id="p-logo" name="Fichiers" type="file" multiple accept=".png,.jpg,.jpeg,.pdf,.svg">
             <label class="file-lbl" for="p-logo">Choisir des fichiers</label>
             <span class="file-n" id="p-files-n">PNG, JPG, PDF, SVG — 10 Mo max</span>
-          </div></div>
-        <div><label for="p-delais">Délais souhaités</label><input id="p-delais" name="Délais"></div>
-      </div>
-      <div><label for="p-infos">Informations complémentaires</label><textarea id="p-infos" name="Informations"></textarea></div>
-      <p class="aide" style="margin-bottom:6px">Les champs marqués * sont obligatoires.</p>
-      <div id="pro-msg" class="aide" style="min-height:20px" role="status"></div>
-      <p class="acompte" style="margin:0 0 14px">Vos informations servent uniquement à répondre à votre demande. <a href="confidentialite.html" style="border-bottom:1px solid currentColor">Politique de confidentialité</a>.</p>
-      <button class="btn btn-plein" type="submit" id="pro-btn">Demander un devis</button>
-    </form>
+          </div>
+        </div>
+
+        <div><label for="p-infos">Informations complémentaires</label><textarea id="p-infos" name="Informations" rows="3" placeholder="Votre besoin, l'échéance, le contexte…"></textarea></div>
+
+        <div id="pro-msg" class="aide" style="min-height:20px" role="status"></div>
+        <p class="acompte" style="margin:0 0 14px">Vos informations servent uniquement à répondre à votre demande. <a href="confidentialite.html" style="border-bottom:1px solid currentColor">Politique de confidentialité</a>.</p>
+        <button class="btn btn-plein" type="submit" id="pro-btn">Demander un devis</button>
+      </form>
+    </div>
   </div>
 </section>
 <script>(function(){
@@ -1226,7 +1246,7 @@ header{background:var(--ivoire)}
       <h2>Des logos brodés, des équipes habillées.</h2>
     </div>
     <div class="grille-3">
-      <div class="act-photo" style="aspect-ratio:4/5"><img src="img/prod/pro-1.webp" alt="Logos brodés sur vestes de travail" loading="lazy"></div>
+      <div class="act-photo" style="aspect-ratio:4/5"><img src="img/prod/pro-6.webp" alt="Chemises noires brodées pour un professionnel" loading="lazy"></div>
       <div class="act-photo" style="aspect-ratio:4/5"><img src="img/prod/pro-2.webp" alt="Sweats d'équipe brodés" loading="lazy"></div>
       <div class="act-photo" style="aspect-ratio:4/5"><img src="img/prod/pro-3.webp" alt="Polos et casquettes personnalisés pour une équipe" loading="lazy"></div>
       <div class="act-photo" style="aspect-ratio:4/5"><img src="img/prod/pro-4.webp" alt="Broderie sur chemise blanche" loading="lazy"></div>
